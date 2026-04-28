@@ -1,0 +1,212 @@
+[
+  {
+    "customer": "Customer 1",
+    "amount": 58543.34,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-17",
+    "creditPeriodRaw": "1 Days",
+    "pdfPath": "/invoices/INV_Customer_1_20260316130328459608.pdf",
+    "status": "Pending",
+    "email": "himanshugahlot248@gmail.com"
+  },
+  {
+    "customer": "Customer 10",
+    "amount": 58445.4,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-23",
+    "creditPeriodRaw": "7 Days",
+    "pdfPath": "/invoices/INV_Customer_10_20260316130328649008.pdf",
+    "status": "Pending",
+    "email": "himanshugahlot248@gmail.com"
+  },
+  {
+    "customer": "Customer 2",
+    "amount": 206500,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-15",
+    "creditPeriodRaw": "30 days",
+    "pdfPath": "/invoices/INV_Customer_2_20260316130328831244.pdf",
+    "status": "Pending",
+    "email": "customer2@example.com"
+  },
+  {
+    "customer": "Customer 3",
+    "amount": 31522.52,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-15",
+    "creditPeriodRaw": "30 days",
+    "pdfPath": "/invoices/INV_Customer_3_20260316130329020522.pdf",
+    "status": "Pending",
+    "email": "customer3@example.com"
+  },
+  {
+    "customer": "Customer 4",
+    "amount": 401200,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-23",
+    "creditPeriodRaw": "7 days ",
+    "pdfPath": "/invoices/INV_Customer_4_20260316130329192886.pdf",
+    "status": "Pending",
+    "email": "customer4@example.com"
+  },
+  {
+    "customer": "Customer 6",
+    "amount": 113000.34,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-23",
+    "creditPeriodRaw": "7 days",
+    "pdfPath": "/invoices/INV_Customer_6_20260316130329350911.pdf",
+    "status": "Pending",
+    "email": "customer6@example.com"
+  },
+  {
+    "customer": "Customer 7",
+    "amount": 560500,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-15",
+    "creditPeriodRaw": "30 Days",
+    "pdfPath": "/invoices/INV_Customer_7_20260316130329516541.pdf",
+    "status": "Pending",
+    "email": "customer7@example.com"
+  },
+  {
+    "customer": "Customer 1",
+    "amount": 58543.34,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-17",
+    "creditPeriodRaw": "1 Days",
+    "pdfPath": "/invoices/INV_Customer_1_20260316182741587682.pdf",
+    "status": "Pending",
+    "email": "himanshugahlot248@gmail.com"
+  },
+  {
+    "customer": "Customer 10",
+    "amount": 58445.4,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-23",
+    "creditPeriodRaw": "7 Days",
+    "pdfPath": "/invoices/INV_Customer_10_20260316182741803715.pdf",
+    "status": "Pending",
+    "email": "customer10@example.com"
+  },
+  {
+    "customer": "Customer 2",
+    "amount": 206500,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-15",
+    "creditPeriodRaw": "30 days",
+    "pdfPath": "/invoices/INV_Customer_2_20260316182742099996.pdf",
+    "status": "Pending",
+    "email": "customer2@example.com"
+  },
+  {
+    "customer": "Customer 3",
+    "amount": 31522.52,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-15",
+    "creditPeriodRaw": "30 days",
+    "pdfPath": "/invoices/INV_Customer_3_20260316182742391260.pdf",
+    "status": "Pending",
+    "email": "customer3@example.com"
+  },
+  {
+    "customer": "Customer 4",
+    "amount": 401200,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-23",
+    "creditPeriodRaw": "7 days ",
+    "pdfPath": "/invoices/INV_Customer_4_20260316182742624294.pdf",
+    "status": "Pending",
+    "email": "customer4@example.com"
+  },
+  {
+    "customer": "Customer 6",
+    "amount": 113000.34,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-23",
+    "creditPeriodRaw": "7 days",
+    "pdfPath": "/invoices/INV_Customer_6_20260316182742964068.pdf",
+    "status": "Pending",
+    "email": "customer6@example.com"
+  },
+  {
+    "customer": "Customer 7",
+    "amount": 560500,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-15",
+    "creditPeriodRaw": "30 Days",
+    "pdfPath": "/invoices/INV_Customer_7_20260316182743252393.pdf",
+    "status": "Pending",
+    "email": "customer7@example.com"
+  },
+  {
+    "customer": "Customer 1",
+    "amount": 58543.34,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-24",
+    "creditPeriodRaw": "1 Days",
+    "pdfPath": "/invoices/INV_Customer_1_20260323134620583749.pdf",
+    "status": "Pending",
+    "email": "himanshugahlot248@gmail.com"
+  },
+  {
+    "customer": "Customer 10",
+    "amount": 58445.4,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-30",
+    "creditPeriodRaw": "7 Days",
+    "pdfPath": "/invoices/INV_Customer_10_20260323134620766694.pdf",
+    "status": "Pending",
+    "email": "customer10@example.com"
+  },
+  {
+    "customer": "Customer 2",
+    "amount": 206500,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-22",
+    "creditPeriodRaw": "30 days",
+    "pdfPath": "/invoices/INV_Customer_2_20260323134620942454.pdf",
+    "status": "Pending",
+    "email": "customer2@example.com"
+  },
+  {
+    "customer": "Customer 3",
+    "amount": 31522.52,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-22",
+    "creditPeriodRaw": "30 days",
+    "pdfPath": "/invoices/INV_Customer_3_20260323134621116975.pdf",
+    "status": "Pending",
+    "email": "customer3@example.com"
+  },
+  {
+    "customer": "Customer 4",
+    "amount": 401200,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-30",
+    "creditPeriodRaw": "7 days ",
+    "pdfPath": "/invoices/INV_Customer_4_20260323134621317299.pdf",
+    "status": "Pending",
+    "email": "customer4@example.com"
+  },
+  {
+    "customer": "Customer 6",
+    "amount": 113000.34,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-03-30",
+    "creditPeriodRaw": "7 days",
+    "pdfPath": "/invoices/INV_Customer_6_20260323134621510891.pdf",
+    "status": "Pending",
+    "email": "customer6@example.com"
+  },
+  {
+    "customer": "Customer 7",
+    "amount": 560500,
+    "invoiceDate": "2025-04-01",
+    "dueDate": "2026-04-22",
+    "creditPeriodRaw": "30 Days",
+    "pdfPath": "/invoices/INV_Customer_7_20260323134621684504.pdf",
+    "status": "Pending",
+    "email": "customer7@example.com"
+  }
+]
