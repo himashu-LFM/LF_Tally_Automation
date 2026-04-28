@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import BackgroundFX from "@/components/BackgroundFX";
-import AuthButton from "@/components/AuthButton";
 import Providers from "@/components/Providers";
 
 const geistSans = Geist({
@@ -31,30 +29,28 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
-          <div className="relative min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100">
-            <BackgroundFX />
-
-            <header className="sticky top-0 z-30 border-b border-white/10 bg-black/40 px-4 py-3 backdrop-blur-md">
+          <div className="relative min-h-screen bg-[#060606] text-[#f5f5f5]">
+            <div className="lf-app-bg" />
+            <header className="sticky top-0 z-30 border-b border-yellow-200/20 bg-black/60 px-4 py-3 backdrop-blur-md">
               <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <div className="absolute inset-0 -m-1 rounded-2xl bg-gradient-to-br from-emerald-400/40 via-cyan-400/40 to-sky-500/40 opacity-60 blur-md animate-pulse" />
-                    <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 shadow-lg shadow-emerald-500/40 ring-2 ring-emerald-300/70">
+                    <div className="absolute inset-0 -m-1 rounded-2xl bg-yellow-300/35 opacity-60 blur-md animate-pulse" />
+                    <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-[#111] to-[#222] text-yellow-300 shadow-lg shadow-yellow-500/30 ring-2 ring-yellow-300/60">
                       <span className="text-lg font-black tracking-tighter drop-shadow-sm">
                         T
                       </span>
                     </div>
                   </div>
                   <div className="space-y-0.5">
-                    <p className="text-sm font-semibold tracking-tight">
+                    <p className="text-sm font-semibold tracking-tight text-white">
                       Tally Automation
                     </p>
-                    <p className="text-xs text-zinc-300/80">
+                    <p className="text-xs text-zinc-300/90">
                       Smart invoice review dashboard
                     </p>
                   </div>
                 </div>
-                <AuthButton />
               </div>
             </header>
 

@@ -92,23 +92,25 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
   const [isPDFOpen, setIsPDFOpen] = useState(false);
   const [sendToEmail, setSendToEmail] = useState("");
   const hasCustomerEmail = !!invoice?.email;
+  const isApproved = invoice.status === "Approved";
 
   return (
     <>
       <motion.div
-        className="bg-white/10 backdrop-blur-md rounded-xl border border-white/10 shadow-lg p-5 cursor-pointer hover:border-emerald-400/50 transition-all"
-        whileHover={{ scale: 1.02 }}
+        className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1a1a1a]/90 via-[#121212]/95 to-[#090909] p-5 shadow-2xl shadow-black/40 backdrop-blur-xl transition-all hover:border-yellow-300/50"
+        whileHover={{ scale: 1.015, y: -4 }}
         onClick={() => setIsPDFOpen(true)}
       >
+        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-yellow-300/12 blur-3xl transition group-hover:bg-yellow-300/20" />
         <div className="flex justify-between items-start mb-3">
           <h2 className="text-xl font-semibold text-white">
             {invoice.name}
           </h2>
           <span
-            className={`px-2 py-1 rounded-full text-xs font-medium ${
-              invoice.status === "Approved"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                : "bg-yellow-500/20 text-yellow-300 border border-yellow-500/30"
+            className={`px-2 py-1 rounded-full text-xs font-semibold tracking-wide ${
+              isApproved
+                ? "bg-white/10 text-zinc-100 border border-white/25"
+                : "bg-yellow-500/20 text-yellow-200 border border-yellow-500/40"
             }`}
           >
             {invoice.status}
@@ -118,7 +120,7 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
         <div className="space-y-2 mb-4">
           <div className="flex justify-between text-sm">
             <span className="text-zinc-400">Amount:</span>
-            <span className="text-white font-medium">{invoice.amount}</span>
+            <span className="font-semibold text-yellow-200">{invoice.amount}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-zinc-400">Due Date:</span>
@@ -127,12 +129,12 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
           {hasCustomerEmail && (
             <div className="flex justify-between text-sm">
               <span className="text-zinc-400">Email (from Excel):</span>
-              <span className="text-emerald-300/90 text-xs truncate max-w-[180px]" title={invoice.email}>{invoice.email}</span>
+              <span className="text-yellow-200/90 text-xs truncate max-w-[180px]" title={invoice.email}>{invoice.email}</span>
             </div>
           )}
         </div>
 
-        <div className="relative h-32 bg-black/40 rounded-lg border border-white/5 overflow-hidden group">
+        <div className="relative h-32 bg-black/50 rounded-lg border border-white/10 overflow-hidden group">
           <button
             type="button"
             onClick={(e) => {
@@ -141,7 +143,7 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
             }}
             className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity"
           >
-            <div className="flex items-center gap-2 text-emerald-400">
+            <div className="flex items-center gap-2 text-yellow-300">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                 <circle cx="12" cy="12" r="3" />
@@ -151,21 +153,21 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
           </button>
           <div className="p-3 text-xs text-zinc-400">
             <div className="flex items-center gap-2 mb-2">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
               </svg>
               <span>sample.pdf</span>
             </div>
             <div className="space-y-1">
-              <div className="h-2 bg-white/10 rounded w-3/4"></div>
-              <div className="h-2 bg-white/10 rounded w-1/2"></div>
-              <div className="h-2 bg-white/10 rounded w-5/6"></div>
+              <div className="lf-skeleton h-2 w-3/4" />
+              <div className="lf-skeleton h-2 w-1/2" />
+              <div className="lf-skeleton h-2 w-5/6" />
             </div>
           </div>
         </div>
 
-        {!hasCustomerEmail && invoice.status !== "Approved" && (
+        {!hasCustomerEmail && !isApproved && (
           <div className="mt-3" onClick={(e) => e.stopPropagation()}>
             <label className="block text-xs text-zinc-400 mb-1">Send invoice to (optional)</label>
             <input
@@ -173,23 +175,23 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
               placeholder="customer@example.com"
               value={sendToEmail}
               onChange={(e) => setSendToEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/50"
+              className="w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-yellow-300/50"
             />
           </div>
         )}
         <div className="flex flex-wrap gap-2 mt-4" onClick={(e) => e.stopPropagation()}>
-          {invoice.status !== "Approved" && (
+          {!isApproved && (
             <>
               <button
                 type="button"
-                className="flex-1 min-w-[80px] bg-emerald-500/90 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                className="flex-1 min-w-[80px] bg-yellow-300 hover:bg-yellow-200 text-black px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
                 onClick={(e) => { e.stopPropagation(); onApprove?.(invoice, sendToEmail || undefined); }}
               >
                 Approve
               </button>
               <button
                 type="button"
-                className="flex-1 min-w-[80px] bg-red-500/90 hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                className="flex-1 min-w-[80px] bg-white/10 hover:bg-white/15 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-white/20"
                 onClick={(e) => { e.stopPropagation(); onReject?.(invoice.id, invoice.name); }}
               >
                 Reject
@@ -199,7 +201,7 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
           {invoice.canSendSecondReminder && (
             <button
               type="button"
-              className="flex-1 min-w-[80px] bg-purple-500/90 hover:bg-purple-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+              className="flex-1 min-w-[80px] bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-200 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-yellow-300/30"
               onClick={(e) => { e.stopPropagation(); onSecondReminder?.(invoice); }}
             >
               Send 2nd Follow-up
@@ -208,7 +210,7 @@ export default function InvoiceCard({ invoice, onDelete, onApprove, onReject, on
           {onDelete && (
             <button
               type="button"
-              className="shrink-0 rounded-lg border border-red-400/50 bg-red-500/10 p-2 text-red-300 transition hover:bg-red-500/20"
+              className="shrink-0 rounded-lg border border-white/25 bg-white/5 p-2 text-zinc-200 transition hover:bg-white/10"
               onClick={(e) => { e.stopPropagation(); onDelete(); }}
               title="Delete"
             >

@@ -1,8 +1,10 @@
-import nextAuthMiddleware from "next-auth/middleware";
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
-export const proxy = nextAuthMiddleware;
-export default proxy;
+export function proxy(_request: NextRequest) {
+  return NextResponse.next();
+}
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ["/:path*"],
 };

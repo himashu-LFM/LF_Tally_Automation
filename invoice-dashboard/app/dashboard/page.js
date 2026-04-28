@@ -12,6 +12,27 @@ const REJECTED_STORAGE_KEY = "tallyflow_rejected_invoices";
 const PERMA_DELETED_STORAGE_KEY = "tallyflow_perma_deleted_invoices";
 const APPROVED_STORAGE_KEY = "tallyflow_approved_invoices";
 
+function InvoiceSkeleton() {
+  return (
+    <div className="space-y-3">
+      {Array.from({ length: 4 }).map((_, idx) => (
+        <div
+          key={idx}
+          className="rounded-xl border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-md"
+        >
+          <div className="lf-skeleton mb-2 h-3 w-1/3" />
+          <div className="lf-skeleton mb-3 h-2.5 w-2/3" />
+          <div className="flex gap-2">
+            <div className="lf-skeleton h-8 w-24" />
+            <div className="lf-skeleton h-8 w-24" />
+            <div className="lf-skeleton h-8 w-10" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Dashboard() {
  const [filter, setFilter] = useState("All");
  const [query, setQuery] = useState("");
@@ -408,8 +429,8 @@ export default function Dashboard() {
    return (
      <div className="flex flex-1 flex-col gap-8">
        {approvingId && (
-         <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-center gap-2 border-b border-emerald-500/30 bg-emerald-950/95 py-2.5 text-sm font-medium text-emerald-200 shadow-lg backdrop-blur-md">
-           <span className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent" />
+        <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-center gap-2 border-b border-yellow-300/40 bg-black/90 py-2.5 text-sm font-medium text-yellow-100 shadow-lg backdrop-blur-md">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-yellow-300 border-t-transparent" />
            Approving…
          </div>
        )}
@@ -420,11 +441,11 @@ export default function Dashboard() {
          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
        >
          <div className="space-y-2">
-           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 shadow-sm shadow-emerald-500/30">
-             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-yellow-300/35 bg-yellow-300/10 px-3 py-1 text-xs font-medium text-yellow-200 shadow-sm shadow-yellow-500/20">
+              <span className="h-1.5 w-1.5 rounded-full bg-yellow-300" />
              Live • Synced with Tally
            </p>
-           <h1 className="bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-400 bg-clip-text text-3xl font-semibold tracking-tight text-transparent sm:text-4xl">
+           <h1 className="bg-gradient-to-r from-white via-zinc-100 to-yellow-300 bg-clip-text text-3xl font-semibold tracking-tight text-transparent sm:text-4xl">
              Invoice Review Dashboard
            </h1>
            <p className="max-w-xl text-sm text-zinc-300/90">
@@ -433,12 +454,12 @@ export default function Dashboard() {
            </p>
          </div>
 
-         <div className="flex w-full flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-sm shadow-lg shadow-emerald-500/10 backdrop-blur-md sm:w-auto sm:flex-row sm:items-center sm:gap-4 sm:px-4">
+         <div className="flex w-full flex-col gap-3 rounded-2xl border border-white/15 bg-black/35 p-3 text-sm shadow-lg shadow-black/40 backdrop-blur-md sm:w-auto sm:flex-row sm:items-center sm:gap-4 sm:px-4">
            <div className="flex flex-1 items-center justify-between gap-4 sm:flex-none sm:flex-col sm:items-start">
              <span className="text-xs uppercase tracking-[0.18em] text-zinc-300/80">
                Current Queue
              </span>
-             <div className="flex items-baseline gap-1 text-2xl font-semibold text-emerald-300">
+             <div className="flex items-baseline gap-1 text-2xl font-semibold text-yellow-200">
                <span>{invoices.length}</span>
                <span className="text-xs font-normal text-zinc-300/80">
                  invoices
@@ -450,7 +471,7 @@ export default function Dashboard() {
              <span className="text-xs uppercase tracking-[0.18em] text-zinc-300/80">
                Approved invoices
              </span>
-             <div className="flex items-baseline gap-1 text-emerald-300">
+             <div className="flex items-baseline gap-1 text-yellow-200">
                <span className="text-lg font-medium">
                  {invoices.filter((i) => i.status === "Approved").length}
                </span>
@@ -464,7 +485,7 @@ export default function Dashboard() {
          initial={{ opacity: 0, y: 10 }}
          animate={{ opacity: 1, y: 0 }}
          transition={{ delay: 0.15, duration: 0.4 }}
-         className="space-y-4 rounded-2xl border border-white/10 bg-black/30 p-4 shadow-xl shadow-emerald-900/30 backdrop-blur-xl sm:p-6"
+        className="space-y-4 rounded-2xl border border-white/15 bg-black/40 p-4 shadow-xl shadow-black/45 backdrop-blur-xl sm:p-6"
        >
          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -479,8 +500,8 @@ export default function Dashboard() {
                  onClick={() => setFilter(label)}
                  className={`${baseClasses} ${
                    isActive
-                     ? "bg-emerald-500 text-emerald-950 shadow-sm shadow-emerald-500/50"
-                     : "border border-white/15 bg-white/5 text-zinc-200 hover:border-emerald-400/60 hover:text-emerald-100"
+                    ? "bg-yellow-300 text-black shadow-sm shadow-yellow-500/50"
+                    : "border border-white/15 bg-white/5 text-zinc-200 hover:border-yellow-300/60 hover:text-yellow-100"
                  }`}
                >
                  {label}
@@ -509,7 +530,7 @@ export default function Dashboard() {
                 placeholder="Search by customer, amount, or status…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="h-9 w-full rounded-full border border-white/10 bg-white/5 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-400 outline-none ring-emerald-500/50 transition focus:border-emerald-400/80 focus:bg-black/30 focus:ring-2"
+                className="h-9 w-full rounded-full border border-white/10 bg-white/5 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-400 outline-none ring-yellow-400/50 transition focus:border-yellow-300/80 focus:bg-black/30 focus:ring-2"
               />
             </div>
 
@@ -518,7 +539,7 @@ export default function Dashboard() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="h-9 rounded-full border border-white/10 bg-white/5 px-3 text-xs text-zinc-100 outline-none ring-emerald-500/50 transition hover:border-emerald-400/80 focus:border-emerald-400/80 focus:bg-black/40 focus:ring-2"
+                className="h-9 rounded-full border border-white/10 bg-white/5 px-3 text-xs text-zinc-100 outline-none ring-yellow-300/50 transition hover:border-yellow-300/80 focus:border-yellow-300/80 focus:bg-black/40 focus:ring-2"
               >
                 <option value="Customer">Customer Name</option>
                 <option value="Amount">Amount</option>
@@ -532,7 +553,7 @@ export default function Dashboard() {
                 onClick={() => setViewMode("card")}
                 className={`rounded-full px-3 py-1.5 transition ${
                   viewMode === "card"
-                    ? "bg-emerald-500 text-emerald-950"
+                    ? "bg-yellow-300 text-black"
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
                 title="Card view"
@@ -549,7 +570,7 @@ export default function Dashboard() {
                 onClick={() => setViewMode("list")}
                 className={`rounded-full px-3 py-1.5 transition ${
                   viewMode === "list"
-                    ? "bg-emerald-500 text-emerald-950"
+                    ? "bg-yellow-300 text-black"
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
                 title="List view"
@@ -567,9 +588,7 @@ export default function Dashboard() {
           </div>
          </div>
 
-        {loading && (
-          <p className="text-sm text-zinc-300/80">Loading invoices…</p>
-        )}
+        {loading && <InvoiceSkeleton />}
         {error && !loading && (
           <p className="text-sm text-amber-300/90">{error}</p>
         )}
@@ -806,8 +825,8 @@ export default function Dashboard() {
 
       {toast && (
         <div className="fixed top-4 left-1/2 z-50 -translate-x-1/2 transform">
-          <div className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/90 px-4 py-2 text-xs font-medium text-emerald-950 shadow-lg shadow-emerald-500/40">
-             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-900/60">
+          <div className="flex items-center gap-2 rounded-full border border-yellow-300/50 bg-black/90 px-4 py-2 text-xs font-medium text-yellow-100 shadow-lg shadow-black/50">
+             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-yellow-300/25">
                <svg
                  xmlns="http://www.w3.org/2000/svg"
                  viewBox="0 0 24 24"

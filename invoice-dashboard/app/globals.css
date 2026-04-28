@@ -1,9 +1,17 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Geist";
+  src: url("https://assets.codepen.io/605876/GeistVF.ttf") format("truetype");
+}
+
 :root {
   color-scheme: dark;
-  --background: #020617; /* slate-950 */
-  --foreground: #e5e7eb; /* zinc-200 */
+  --background: #060606;
+  --foreground: #f5f5f5;
+  --size: 20px;
+  --lf-yellow: #f3cc27;
+  --lf-soft-yellow: #fff1a6;
 }
 
 @theme inline {
@@ -34,4 +42,114 @@ button {
   }
 }
 
+@keyframes flicker {
+  to {
+    mask-position: 50% 50%, 0 50%;
+  }
+}
+
+@keyframes lfPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.lf-app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(243, 204, 39, 0.2), transparent 34%),
+    radial-gradient(circle at 80% 80%, rgba(243, 204, 39, 0.12), transparent 30%),
+    linear-gradient(180deg, #050505, #0b0b0b 45%, #070707);
+}
+
+.lf-app-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 25%, transparent 100%);
+  opacity: 0.28;
+}
+
+.lf-app-bg::after {
+  content: "";
+  position: absolute;
+  inset: -30% -20%;
+  background: radial-gradient(circle, rgba(243, 204, 39, 0.22) 0%, transparent 45%);
+  filter: blur(80px);
+  animation: lfPulse 8s ease-in-out infinite;
+}
+
+.lf-skeleton {
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.05)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.home-flicker-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: conic-gradient(
+    from 180deg at 50% 70%,
+    hsla(0, 0%, 98%, 1) 0deg,
+    #f3cc27 72.0000010728836deg,
+    #131313 144.0000021457672deg,
+    #f3cc27 216.00000858306885deg,
+    #ffffff 288.0000042915344deg,
+    hsla(0, 0%, 98%, 1) 1turn
+  );
+  mask:
+    radial-gradient(circle at 50% 50%, white 2px, transparent 2.5px) 50% 50% /
+      var(--size) var(--size),
+    url("https://assets.codepen.io/605876/noise-mask.png") 256px 50% / 256px
+      256px;
+  mask-composite: intersect;
+  animation: flicker 20s infinite linear;
+}
+
+.home-open-btn {
+  margin-top: 2rem;
+  z-index: 10;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(90deg, #f3cc27, #fff4a8);
+  color: #0c0c0c;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 30px rgba(243, 204, 39, 0.35);
+  transition: all 0.2s ease;
+}
+
+.home-open-btn:hover {
+  background: linear-gradient(90deg, #ffde59, #fff6c2);
+  border-color: rgba(243, 204, 39, 0.95);
+  box-shadow: 0 10px 34px rgba(243, 204, 39, 0.45);
+}
 
